@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DELULU FUTURE DEV</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Monaco:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier Prime', 'Monaco', monospace;
+            background: #000;
+            color: #77c914;
+            line-height: 1.6;
+            min-height: 100%;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header - Arcade Style */
+        header {
+            padding: 25px 0;
+            border-bottom: 3px solid #7304d7;
+            margin-bottom: 50px;
+            position: sticky;
+            top: 0;
+            background: #000;
+            z-index: 1000;
+            border: 2px solid #7304d7;
+        }
+
+
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo {
+            font-family: 'Courier Prime', monospace;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #77c914;
+            margin-bottom: 12px;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: #fb038e;
+            font-style: italic;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .system-info {
+            font-size: 1.1rem;
+            color: #fedb00;
+            margin-top: 8px;
+            font-family: 'Monaco', monospace;
+        }
+
+        /* Navigation - Menu Bar Style */
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            background: #000;
+            border: 2px solid #7304d7;
+            overflow: hidden;
+        }
+
+        .nav-menu li {
+            border-right: 2px solid #7304d7;
+        }
+
+        .nav-menu li:last-child {
+            border-right: none;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 16px 28px;
+            text-decoration: none;
+            color: #77c914;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .nav-menu a:hover {
+            background: #7304d7;
+            color: #000;
+        }
+
+        .nav-menu a:active {
+            background: #fb038e;
+            color: #000;
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px 0;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 60px 40px;
+            background: #000;
+            border: 3px solid #7304d7;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: #77c914;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.6rem;
+            color: #fb038e;
+            margin-bottom: 40px;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 40px;
+            background: #000;
+            color: #77c914;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            border: 3px solid #77c914;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background: #77c914;
+            color: #000;
+        }
+
+        .cta-button:active {
+            background: #fb038e;
+            color: #000;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: #000;
+            border: 2px solid #7304d7;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            border-color: #fb038e;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.8rem;
+            color: #77c914;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+
+        .feature-description {
+            color: #fedb00;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* Portfolio Styles */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .portfolio-item {
+            background: #000;
+            border: 2px solid #7304d7;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            border-color: #fb038e;
+            transform: translateY(-5px);
+        }
+
+        .portfolio-image {
+            height: 250px;
+            background: #111;
+            border-bottom: 2px solid #7304d7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .placeholder-content {
+            text-align: center;
+            color: #77c914;
+        }
+
+        .placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .placeholder-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .portfolio-info {
+            padding: 30px;
+        }
+
+        .portfolio-title {
+            font-size: 1.6rem;
+            color: #77c914;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .portfolio-category {
+            font-size: 1rem;
+            color: #fb038e;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .portfolio-description {
+            color: #fedb00;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #77c914;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+            border-top: 3px solid #7304d7;
+            border: 2px solid #7304d7;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #fb038e;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #fedb00;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .logo {
+                font-size: 3.2rem;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .feature-title {
+                font-size: 1.6rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 18px;
+            }
+
+            .logo {
+                font-size: 2.8rem;
+                line-height: 1.1;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .system-info {
+                font-size: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .navbar {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                border: 2px solid #7304d7;
+            }
+
+            .nav-menu li {
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .nav-menu a {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+                text-align: center;
+            }
+
+            .hero-section {
+                padding: 40px 25px;
+                margin-bottom: 50px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.2;
+                letter-spacing: 2px;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+                margin-bottom: 35px;
+            }
+
+            .cta-button {
+                padding: 18px 35px;
+                font-size: 1.2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin-bottom: 50px;
+            }
+
+            .feature-card {
+                padding: 25px 20px;
+            }
+
+            .feature-title {
+                font-size: 1.5rem;
+                line-height: 1.3;
+            }
+
+            .feature-description {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .portfolio-item {
+                margin: 0 auto;
+                max-width: 450px;
+            }
+
+            .portfolio-image {
+                height: 220px;
+            }
+
+            .placeholder-icon {
+                font-size: 3.5rem;
+            }
+
+            .placeholder-text {
+                font-size: 1.1rem;
+            }
+
+            .portfolio-info {
+                padding: 25px;
+            }
+
+            .portfolio-title {
+                font-size: 1.4rem;
+                line-height: 1.3;
+            }
+
+            .portfolio-category {
+                font-size: 0.95rem;
+            }
+
+            .portfolio-description {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .footer-text {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            .footer-links {
+                justify-content: center;
+                gap: 25px;
+            }
+
+            /* Section titles responsive */
+            section h1 {
+                font-size: 2.8rem !important;
+                line-height: 1.2 !important;
+                letter-spacing: 2px !important;
+            }
+
+            section p {
+                font-size: 1.4rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            header {
+                padding: 20px 0;
+                margin-bottom: 40px;
+            }
+
+            .logo {
+                font-size: 2.2rem;
+                line-height: 1.1;
+                margin-bottom: 10px;
+            }
+
+            .tagline {
+                font-size: 1rem;
+                line-height: 1.2;
+            }
+
+            .system-info {
+                font-size: 0.9rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-menu li {
+                border-right: none;
+                border-bottom: 2px solid #7304d7;
+                flex: none;
+            }
+
+            .nav-menu li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-menu a {
+                padding: 14px 20px;
+                font-size: 0.9rem;
+            }
+
+            .hero-section {
+                padding: 30px 20px;
+                margin-bottom: 40px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                letter-spacing: 1px;
+                line-height: 1.1;
+                margin-bottom: 20px;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 30px;
+                line-height: 1.3;
+            }
+
+            .cta-button {
+                padding: 16px 30px;
+                font-size: 1.1rem;
+            }
+
+            .features-grid {
+                gap: 20px;
+                margin-bottom: 40px;
+            }
+
+            .feature-card {
+                padding: 20px 18px;
+            }
+
+            .feature-icon {
+                font-size: 2.5rem;
+                margin-bottom: 15px;
+            }
+
+            .feature-title {
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+                line-height: 1.3;
+            }
+
+            .feature-description {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .portfolio-grid {
+                gap: 25px;
+            }
+
+            .portfolio-item {
+                max-width: 100%;
+            }
+
+            .portfolio-image {
+                height: 200px;
+            }
+
+            .placeholder-icon {
+                font-size: 3rem;
+                margin-bottom: 10px;
+            }
+
+            .placeholder-text {
+                font-size: 1rem;
+            }
+
+            .portfolio-info {
+                padding: 20px 18px;
+            }
+
+            .portfolio-title {
+                font-size: 1.3rem;
+                margin-bottom: 6px;
+            }
+
+            .portfolio-category {
+                font-size: 0.9rem;
+                margin-bottom: 12px;
+            }
+
+            .portfolio-description {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .footer-text {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .footer-links {
+                gap: 20px;
+            }
+
+            .footer-links a {
+                font-size: 0.9rem;
+            }
+
+            /* Section titles mobile */
+            section h1 {
+                font-size: 2.2rem !important;
+                line-height: 1.2 !important;
+                letter-spacing: 1px !important;
+                margin-bottom: 20px !important;
+            }
+
+            section p {
+                font-size: 1.2rem !important;
+                line-height: 1.3 !important;
+            }
+
+            /* Manifiesto section mobile */
+            #manifiesto div p {
+                font-size: 1.1rem !important;
+                margin-bottom: 15px !important;
+                line-height: 1.5 !important;
+            }
+
+            #manifiesto div p:last-child {
+                font-size: 1.2rem !important;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .container {
+                padding: 0 12px;
+            }
+
+            .logo {
+                font-size: 1.9rem;
+            }
+
+            .tagline {
+                font-size: 0.95rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 14px 25px;
+                font-size: 1rem;
+            }
+
+            .feature-card {
+                padding: 18px 15px;
+            }
+
+            .feature-title {
+                font-size: 1.2rem;
+            }
+
+            .feature-description {
+                font-size: 0.9rem;
+            }
+
+            .portfolio-image {
+                height: 180px;
+            }
+
+            .placeholder-icon {
+                font-size: 2.5rem;
+            }
+
+            .portfolio-info {
+                padding: 18px 15px;
+            }
+
+            .portfolio-title {
+                font-size: 1.2rem;
+            }
+
+            .portfolio-category {
+                font-size: 0.85rem;
+            }
+
+            .portfolio-description {
+                font-size: 0.85rem;
+            }
+
+            /* Section titles extra small */
+            section h1 {
+                font-size: 1.9rem !important;
+                margin-bottom: 18px !important;
+            }
+
+            section p {
+                font-size: 1.1rem !important;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .logo {
+                font-size: 1.7rem;
+                line-height: 1;
+            }
+
+            .tagline {
+                font-size: 0.9rem;
+            }
+
+            .system-info {
+                font-size: 0.8rem;
+            }
+
+            .hero-section {
+                padding: 25px 15px;
+            }
+
+            .hero-title {
+                font-size: 1.6rem;
+                line-height: 1.1;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .cta-button {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+
+            .feature-card {
+                padding: 15px 12px;
+            }
+
+            .feature-title {
+                font-size: 1.1rem;
+            }
+
+            .feature-description {
+                font-size: 0.85rem;
+            }
+
+            .portfolio-image {
+                height: 160px;
+            }
+
+            .placeholder-icon {
+                font-size: 2.2rem;
+            }
+
+            .placeholder-text {
+                font-size: 0.9rem;
+            }
+
+            .portfolio-info {
+                padding: 15px 12px;
+            }
+
+            .portfolio-title {
+                font-size: 1.1rem;
+            }
+
+            .portfolio-category {
+                font-size: 0.8rem;
+            }
+
+            .portfolio-description {
+                font-size: 0.8rem;
+            }
+
+            .footer-text {
+                font-size: 0.8rem;
+            }
+
+            .footer-links a {
+                font-size: 0.8rem;
+            }
+
+            /* Section titles smallest */
+            section h1 {
+                font-size: 1.7rem !important;
+                margin-bottom: 15px !important;
+            }
+
+            section p {
+                font-size: 1rem !important;
+            }
+
+            #manifiesto div p {
+                font-size: 1rem !important;
+                margin-bottom: 12px !important;
+            }
+
+            #manifiesto div p:last-child {
+                font-size: 1.1rem !important;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header>
+   <div class="container">
+    <div class="header-content">
+     <div class="brand">
+      <div class="logo" id="brand-name">
+       🪩 DELULU FUTURE DEV
+      </div>
+      <div class="tagline" id="tagline">
+       Delulu es de Solu
+      </div>
+      <div class="system-info" id="system-info">
+       Dream it. Build it. Slay it.
+      </div>
+     </div>
+     <nav class="navbar">
+      <ul class="nav-menu">
+       <li><a href="#home">Home</a></li>
+       <li><a href="#quienes-somos">Quiénes Somos</a></li>
+       <li><a href="#manifiesto">Manifiesto</a></li>
+       <li><a href="#servicios">Qué Hacemos</a></li>
+       <li><a href="#portafolio">Apps &amp; Sites</a></li>
+       <li><a href="#branding">Branding</a></li>
+       <li><a href="#storytelling">Storytelling</a></li>
+      </ul>
+     </nav>
+    </div>
+   </div>
+  </header>
+  <main>
+   <div class="container">
+    <section class="hero-section" id="home">
+     <h1 class="hero-title">Laboratorio de Posibilidades</h1>
+     <p class="hero-subtitle">Arte + Algoritmo | Intuición + Data | Meme + Método</p><button class="cta-button" onclick="scrollToSection('quienes-somos')">Descubre Nuestro Vibe</button>
+    </section>
+    <section class="features-grid" id="quienes-somos">
+     <div class="feature-card">
+      <h3 class="feature-title">Quiénes Somos</h3>
+      <p class="feature-description">Somos Delulu Future Dev, un estudio creativo-tech nacido del caos, la cultura pop y la necesidad de crear cosas que realmente vibren. Nos movemos entre el arte y el algoritmo, entre la intuición y el dato, entre el meme y el método.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Nuestra Visión</h3>
+      <p class="feature-description">Ser una comunidad creativa global donde la imaginación, la tecnología y la empatía se fusionan para construir un futuro más bello, más accesible y más humano. Crear futuro con propósito, código y glitter.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Inclusividad Radical</h3>
+      <p class="feature-description">Aquí todxs caben. No importa de dónde vengas, qué idioma hables o qué pronombres uses: si traes imaginación, traes valor. No solo decimos "diversidad", la diseñamos.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Creatividad Sin Fronteras</h3>
+      <p class="feature-description">No creemos en cajas, creemos en conexiones. Diseño, desarrollo, arte, estrategia, moda, música, AI… todo se mezcla. Multidisciplinario o nada.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Tecnología Con Alma</h3>
+      <p class="feature-description">El código también puede tener emoción. Creamos experiencias digitales que funcionan, emocionan y conectan. Lo tech no tiene que ser frío — puede tener vibe.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Colaboración y Comunidad</h3>
+      <p class="feature-description">El ego no innova, las comunidades sí. Construimos desde la escucha, la risa y el brainstorm colectivo. Compartir conocimiento es el nuevo liderazgo.</p>
+     </div>
+    </section>
+    <section class="hero-section" id="manifiesto" style="margin-bottom: 60px;">
+     <h1 class="hero-title">Manifiesto Delulu</h1>
+     <div style="text-align: left; max-width: 900px; margin: 0 auto;">
+      <p style="color: #fedb00; font-size: 1.3rem; margin-bottom: 18px; line-height: 1.6;">Creemos que imaginar sin miedo es el primer paso para cambiar el mundo.</p>
+      <p style="color: #fedb00; font-size: 1.3rem; margin-bottom: 18px; line-height: 1.6;">Que la tecnología puede ser inclusiva, bella y humana.</p>
+      <p style="color: #fedb00; font-size: 1.3rem; margin-bottom: 18px; line-height: 1.6;">Que el diseño no solo comunica, sino cura, inspira y conecta.</p>
+      <p style="color: #fedb00; font-size: 1.3rem; margin-bottom: 30px; line-height: 1.6;">Que el futuro no es un destino, es un diseño colaborativo.</p>
+      <p style="color: #fb038e; font-size: 1.4rem; margin-bottom: 18px; line-height: 1.6;">Y sí: somos delulu. Pero también somos solu.</p>
+      <p style="color: #fb038e; font-size: 1.3rem; margin-bottom: 18px; line-height: 1.6;">Porque los sueños sin estrategia son fantasía,</p>
+      <p style="color: #fb038e; font-size: 1.3rem; margin-bottom: 30px; line-height: 1.6;">y las estrategias sin sueños son aburridas.</p>
+      <p style="color: #77c914; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; line-height: 1.4;">We dream in pixels. We build with purpose. We slay with love.</p>
+     </div>
+    </section>
+    <section class="features-grid" id="servicios">
+     <div class="feature-card">
+      <h3 class="feature-title">Apps &amp; Sites que Slayean</h3>
+      <p class="feature-description">Desarrollamos experiencias digitales tan fluidas que hacen match con tu propósito y tu público. UX con alma, UI con glitter, y resultados con impacto.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Tendencias → Ventaja</h3>
+      <p class="feature-description">Coolhunting, análisis y cultura pop mezclados con data. Detectamos lo que vibra antes de que explote. Ser pionero no es suerte: es tener visión con flow.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Identidad de Marca con Vibe</h3>
+      <p class="feature-description">Creamos tu voz, look y energía. No solo branding: una main character identity. Tu marca, pero en su versión más icónica.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Contenido que se Siente</h3>
+      <p class="feature-description">Fotos, diseño, copy, storytelling y estética emocional. Conexión &gt; atención. No solo se ve, se siente.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Comunidades con Alma</h3>
+      <p class="feature-description">Estrategias para crear fandoms reales, no followers vacíos. Likes vienen y van. Las relaciones se construyen.</p>
+     </div>
+     <div class="feature-card">
+      <h3 class="feature-title">Editorial &amp; Tendencias</h3>
+      <p class="feature-description">Revista y radar digital sobre lo que vibra en diseño, cultura y tecnología. Inspiración que informa. Estrategia que transforma.</p>
+     </div>
+    </section>
+    <section id="portafolio" style="margin-top: 80px;">
+     <div style="text-align: center; margin-bottom: 50px;">
+      <h1 style="font-size: 3.5rem; color: #77c914; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 3px;">Apps &amp; Sites Portfolio</h1>
+      <p style="color: #fb038e; font-size: 1.6rem; font-style: italic; text-transform: uppercase;">Proyectos que vibran con propósito</p>
+     </div>
+     <div class="portfolio-grid">
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          📱
+         </div>
+         <div class="placeholder-text">
+          App Preview
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Mindful Moments</h3>
+        <p class="portfolio-category">Wellness App</p>
+        <p class="portfolio-description">App de meditación con UI que calma y funcionalidad que conecta. Diseño minimalista con máximo impacto emocional.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🌐
+         </div>
+         <div class="placeholder-text">
+          Site Preview
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Creative Collective</h3>
+        <p class="portfolio-category">Portfolio Website</p>
+        <p class="portfolio-description">Plataforma para artistas emergentes. Galería interactiva que hace que cada obra tenga su momento de gloria.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🛍️
+         </div>
+         <div class="placeholder-text">
+          E-commerce Preview
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Sustainable Style</h3>
+        <p class="portfolio-category">E-commerce</p>
+        <p class="portfolio-description">Tienda online de moda sostenible. UX que educa mientras vendes, con checkout que no da ansiedad.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🎵
+         </div>
+         <div class="placeholder-text">
+          Music App Preview
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Vibe Curator</h3>
+        <p class="portfolio-category">Music Discovery App</p>
+        <p class="portfolio-description">App que encuentra tu soundtrack perfecto basado en tu mood. Algoritmo con alma y playlists con personalidad.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🏠
+         </div>
+         <div class="placeholder-text">
+          Platform Preview
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Community Hub</h3>
+        <p class="portfolio-category">Social Platform</p>
+        <p class="portfolio-description">Red social para vecindarios. Conecta comunidades reales con herramientas digitales que funcionan.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          📚
+         </div>
+         <div class="placeholder-text">
+          Learning App Preview
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Learn &amp; Glow</h3>
+        <p class="portfolio-category">Educational App</p>
+        <p class="portfolio-description">Plataforma de aprendizaje que hace que estudiar no sea un drag. Gamificación que motiva, no que agobia.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          💼
+         </div>
+         <div class="placeholder-text">
+          Business Site Preview
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Future Finance</h3>
+        <p class="portfolio-category">Fintech Website</p>
+        <p class="portfolio-description">Site corporativo que no da sueño. Finanzas explicadas con claridad y diseño que genera confianza.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🎨
+         </div>
+         <div class="placeholder-text">
+          Creative Tool Preview
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Design Playground</h3>
+        <p class="portfolio-category">Creative Tool</p>
+        <p class="portfolio-description">Herramienta de diseño colaborativo. Interfaz intuitiva que hace que crear en equipo sea pura magia.</p>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="branding" style="margin-top: 80px;">
+     <div style="text-align: center; margin-bottom: 50px;">
+      <h1 style="font-size: 3.5rem; color: #77c914; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 3px;">Branding Portfolio</h1>
+      <p style="color: #fb038e; font-size: 1.6rem; font-style: italic; text-transform: uppercase;">Identidades que no se olvidan</p>
+     </div>
+     <div class="portfolio-grid">
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          ✨
+         </div>
+         <div class="placeholder-text">
+          Brand Identity
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Cosmic Beauty Co.</h3>
+        <p class="portfolio-category">Beauty Brand</p>
+        <p class="portfolio-description">Identidad galáctica para cosmética inclusiva. Logo, paleta y packaging que brillan tanto como sus productos.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🌱
+         </div>
+         <div class="placeholder-text">
+          Eco Brand Design
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Green Revolution</h3>
+        <p class="portfolio-category">Sustainability Brand</p>
+        <p class="portfolio-description">Marca para startup de productos eco. Identidad orgánica que comunica compromiso sin ser preachy.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🎭
+         </div>
+         <div class="placeholder-text">
+          Creative Identity
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Arte Urbano Collective</h3>
+        <p class="portfolio-category">Art Collective</p>
+        <p class="portfolio-description">Identidad visual para colectivo de street art. Tipografía custom y sistema gráfico que respira rebeldía.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          ☕
+         </div>
+         <div class="placeholder-text">
+          Café Brand Design
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Ritual Coffee House</h3>
+        <p class="portfolio-category">F&amp;B Brand</p>
+        <p class="portfolio-description">Branding para cafetería de especialidad. Identidad cálida que hace que cada visita se sienta como en casa.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🚀
+         </div>
+         <div class="placeholder-text">
+          Tech Startup Brand
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">NextGen Solutions</h3>
+        <p class="portfolio-category">Tech Startup</p>
+        <p class="portfolio-description">Identidad para startup de IA. Branding futurista pero accesible, que humaniza la tecnología.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          👗
+         </div>
+         <div class="placeholder-text">
+          Fashion Brand
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Rebel Threads</h3>
+        <p class="portfolio-category">Fashion Brand</p>
+        <p class="portfolio-description">Marca de ropa streetwear. Identidad bold que captura la esencia de la moda urbana contemporánea.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🏥
+         </div>
+         <div class="placeholder-text">
+          Healthcare Brand
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Wellness Hub</h3>
+        <p class="portfolio-category">Healthcare</p>
+        <p class="portfolio-description">Identidad para clínica de medicina integrativa. Branding que transmite confianza y calidez humana.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🎵
+         </div>
+         <div class="placeholder-text">
+          Music Festival Brand
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Sonic Dreams Festival</h3>
+        <p class="portfolio-category">Music Event</p>
+        <p class="portfolio-description">Identidad para festival de música electrónica. Sistema visual que vibra al ritmo de los beats.</p>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="storytelling" style="margin-top: 80px;">
+     <div style="text-align: center; margin-bottom: 50px;">
+      <h1 style="font-size: 3.5rem; color: #77c914; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 3px;">Storytelling Portfolio</h1>
+      <p style="color: #fb038e; font-size: 1.6rem; font-style: italic; text-transform: uppercase;">Narrativas que conectan y convierten</p>
+     </div>
+     <div class="portfolio-grid">
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          📖
+         </div>
+         <div class="placeholder-text">
+          Brand Story
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">From Garage to Global</h3>
+        <p class="portfolio-category">Startup Story</p>
+        <p class="portfolio-description">Narrativa de origen para tech startup. Historia que humaniza la innovación y conecta con la audiencia.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🎬
+         </div>
+         <div class="placeholder-text">
+          Video Campaign
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Generación Cambio</h3>
+        <p class="portfolio-category">Social Campaign</p>
+        <p class="portfolio-description">Campaña audiovisual sobre activismo juvenil. Storytelling que inspira acción sin ser panfletario.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          💝
+         </div>
+         <div class="placeholder-text">
+          Product Story
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Crafted with Love</h3>
+        <p class="portfolio-category">Artisan Brand</p>
+        <p class="portfolio-description">Historia de productos artesanales. Narrativa que celebra la tradición y conecta con valores auténticos.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🌍
+         </div>
+         <div class="placeholder-text">
+          Impact Story
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Planeta Posible</h3>
+        <p class="portfolio-category">Environmental NGO</p>
+        <p class="portfolio-description">Storytelling para ONG ambiental. Narrativas de esperanza que motivan el cambio sin generar eco-ansiedad.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🏆
+         </div>
+         <div class="placeholder-text">
+          Success Story
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Against All Odds</h3>
+        <p class="portfolio-category">Personal Brand</p>
+        <p class="portfolio-description">Historia personal de superación para speaker motivacional. Narrativa vulnerable que inspira sin victimizar.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          🎭
+         </div>
+         <div class="placeholder-text">
+          Cultural Story
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Raíces y Futuro</h3>
+        <p class="portfolio-category">Cultural Project</p>
+        <p class="portfolio-description">Narrativa para proyecto cultural. Historia que conecta tradición y modernidad sin perder autenticidad.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          💡
+         </div>
+         <div class="placeholder-text">
+          Innovation Story
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">The Future is Now</h3>
+        <p class="portfolio-category">Tech Innovation</p>
+        <p class="portfolio-description">Storytelling para lanzamiento de producto tech. Narrativa que hace lo complejo accesible y emocionante.</p>
+       </div>
+      </div>
+      <div class="portfolio-item">
+       <div class="portfolio-image">
+        <div class="placeholder-content">
+         <div class="placeholder-icon">
+          ❤️
+         </div>
+         <div class="placeholder-text">
+          Community Story
+         </div>
+        </div>
+       </div>
+       <div class="portfolio-info">
+        <h3 class="portfolio-title">Unidos por el Arte</h3>
+        <p class="portfolio-category">Community Project</p>
+        <p class="portfolio-description">Historia de comunidad creativa. Narrativa coral que celebra la diversidad y el poder de la colaboración.</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer>
+   <div class="container">
+    <div class="footer-content">
+     <div class="footer-text">
+      © 2024 DELULU FUTURE DEV - Dream it. Build it. Slay it.<br>
+       Diagonal Patriotismo 6, Hipódromo Condesa, Cuauhtémoc, 06170 Ciudad de México, CDMX
+     </div>
+     <div class="footer-links"><a href="#colabora">Colabora</a> <a href="#comunidad">Comunidad</a> <a href="#contacto">Contacto</a>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Smooth scrolling functionality
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Add click handlers to navigation links
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // Element SDK Configuration
+        const defaultConfig = {
+            brand_name: "🪩 DELULU FUTURE DEV",
+            tagline: "Delulu es de Solu",
+            system_info: "Dream it. Build it. Slay it."
+        };
+
+        async function onConfigChange(config) {
+            const brandElement = document.getElementById('brand-name');
+            const taglineElement = document.getElementById('tagline');
+            const systemInfoElement = document.getElementById('system-info');
+
+            if (brandElement) {
+                brandElement.textContent = config.brand_name || defaultConfig.brand_name;
+            }
+            if (taglineElement) {
+                taglineElement.textContent = config.tagline || defaultConfig.tagline;
+            }
+            if (systemInfoElement) {
+                systemInfoElement.textContent = config.system_info || defaultConfig.system_info;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["brand_name", config.brand_name || defaultConfig.brand_name],
+                ["tagline", config.tagline || defaultConfig.tagline],
+                ["system_info", config.system_info || defaultConfig.system_info]
+            ]);
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99556afe85cfa634',t:'MTc2MTYwMTkyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
